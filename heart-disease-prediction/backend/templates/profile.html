@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <p class="cs-eyebrow">Account</p>
+    <h2 class="mb-4">Your Profile</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="cs-form-card">
+          <h5 class="mb-3">Update Information</h5>
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label">Full name</label>
+              <input type="text" name="full_name" class="form-control" value="{{ user['full_name'] }}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="{{ user['email'] }}" disabled>
+              <div class="form-text">Email cannot be changed.</div>
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label">Age</label>
+                <input type="number" name="age" class="form-control" value="{{ user['age'] or '' }}">
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-select">
+                  <option value="Male" {% if user['gender']=='Male' %}selected{% endif %}>Male</option>
+                  <option value="Female" {% if user['gender']=='Female' %}selected{% endif %}>Female</option>
+                  <option value="Other" {% if user['gender']=='Other' %}selected{% endif %}>Other</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn cs-btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="cs-card" style="border-color:#f3b6b2;">
+          <h5 class="mb-2" style="color:var(--cs-coral);">Danger Zone</h5>
+          <p class="text-muted-light">Deleting your account permanently removes your profile and
+            all prediction history. This action cannot be undone.</p>
+          <form method="POST" action="{{ url_for('delete_profile') }}" onsubmit="return confirm('Permanently delete your account and all data?');">
+            <button type="submit" class="btn btn-outline-danger">Delete My Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

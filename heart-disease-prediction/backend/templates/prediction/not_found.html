@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result Not Found{% endblock %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <div class="cs-card text-center py-5">
+      <i class="fa-solid fa-circle-exclamation fs-1 text-warning"></i>
+      <h2 class="mt-3">Prediction result not found</h2>
+      <p class="text-muted-light">This prediction may have been deleted or does not belong to your account.</p>
+      <a href="{{ url_for('prediction_results') }}" class="btn cs-btn-primary">
+        <i class="fa-solid fa-chart-line me-1"></i> My Results
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

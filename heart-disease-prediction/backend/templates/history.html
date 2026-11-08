@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <p class="cs-eyebrow">Records</p>
+    <h2 class="mb-4">Your Prediction History</h2>
+
+    {% if predictions|length == 0 %}
+      <div class="cs-card text-center py-5">
+        <i class="fa-solid fa-clipboard-list" style="font-size:2.5rem; color:var(--cs-border);"></i>
+        <p class="text-muted-light mt-3 mb-3">You haven't made any predictions yet.</p>
+        <a href="{{ url_for('predict') }}" class="btn cs-btn-primary">Make Your First Prediction</a>
+      </div>
+    {% else %}
+      <div class="cs-card p-0">
+        <div class="table-responsive">
+          <table class="table mb-0 align-middle">
+            <thead>
+              <tr id="prediction-{{ p['id'] }}">
+                <th class="ps-4">Date</th>
+                <th>Age</th>
+                <th>Result</th>
+                <th>Confidence</th>
+                <th>Model</th>
+                <th class="pe-4 text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for p in predictions %}
+              <tr>
+                <td class="ps-4">{{ p['created_at'] }}</td>
+                <td>{{ p['age']|int }}</td>
+                <td>
+                  {% if p['prediction'] == 1 %}
+                    <span class="badge badge-risk-high px-2 py-2">High Risk</span>
+                  {% else %}
+                    <span class="badge badge-risk-low px-2 py-2">Low Risk</span>
+                  {% endif %}
+                </td>
+                <td>{{ p['confidence'] }}%</td>
+                <td>{{ p['model_used'] }}</td>
+                <td class="pe-4 text-end">
+                  <a href="{{ url_for('prediction_result', pred_id=p['id']) }}" class="btn btn-sm btn-outline-primary me-1" title="View result">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a href="{{ url_for('download_report', pred_id=p['id']) }}" class="btn btn-sm btn-outline-secondary me-1" title="Download PDF">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </a>
+                  <form method="POST" action="{{ url_for('delete_history', pred_id=p['id']) }}" class="d-inline" onsubmit="return confirm('Delete this record?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="cs-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <p class="cs-eyebrow mb-2" style="color:#5FD9C4;">Early Detection &middot; Machine Learning</p>
+        <h1>Know your heart's risk before it becomes an emergency.</h1>
+        <p class="lead mt-3">CardioSense analyzes 13 clinical parameters &mdash; from blood pressure
+          to ECG results &mdash; using a trained Machine Learning model to estimate your risk of
+          heart disease in seconds, so you know when it's time to see a doctor.</p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="{{ url_for('register') }}" class="btn cs-btn-primary btn-lg px-4">Check My Risk</a>
+          {% if current_user and current_user.get('is_admin') %}
+            <a href="{{ url_for('about') }}" class="btn cs-btn-outline btn-lg px-4">See Model Accuracy</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0">
+        <div class="cs-pulse-line">
+          <svg viewBox="0 0 1000 90" preserveAspectRatio="none">
+            <path class="cs-pulse-path" d="M0,45 L120,45 L150,45 L165,10 L180,80 L200,45 L230,45 L245,25 L260,45 L400,45
+              L420,45 L450,45 L465,10 L480,80 L500,45 L530,45 L545,25 L560,45 L700,45
+              L720,45 L750,45 L765,10 L780,80 L800,45 L830,45 L845,25 L860,45 L1000,45
+              L1120,45 L1150,45 L1165,10 L1180,80 L1200,45 L1230,45 L1245,25 L1260,45 L1400,45" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="container">
+    <p class="cs-eyebrow">Why it matters</p>
+    <h2 class="mb-4">Heart disease is the world's leading cause of death &mdash; and often silent.</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="cs-card">
+          <div class="cs-icon-badge"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h5>Cardiovascular disease kills more than any other condition</h5>
+          <p class="text-muted-light mb-0">Millions of deaths each year are linked to heart
+            conditions that, in many cases, showed measurable warning signs long before a
+            critical event.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cs-card">
+          <div class="cs-icon-badge"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h5>Early detection changes outcomes</h5>
+          <p class="text-muted-light mb-0">Identifying elevated risk early gives patients and
+            doctors time to intervene with lifestyle changes, monitoring, or treatment
+            &mdash; well before symptoms become severe.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cs-card">
+          <div class="cs-icon-badge"><i class="fa-solid fa-user-shield"></i></div>
+          <h5>Awareness, not a replacement for doctors</h5>
+          <p class="text-muted-light mb-0">CardioSense is a screening-awareness tool built on
+            historical clinical data. It supports &mdash; never replaces &mdash; a real medical
+            diagnosis from a qualified professional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section pt-0">
+  <div class="container">
+    <div class="cs-form-card">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="cs-eyebrow">How it works</p>
+          <h3 class="mb-3">From symptoms to a risk score in four steps</h3>
+          <ol class="text-muted-light" style="line-height:2.1;">
+            <li>Enter 13 standard clinical parameters (age, blood pressure, cholesterol, ECG results, etc.)</li>
+            <li>Our Flask backend validates and scales your data the same way the model was trained</li>
+            <li>The trained Random Forest model generates a prediction</li>
+            <li>You get a Low/High Risk result, a confidence score, and a personalized recommendation</li>
+          </ol>
+          <a href="{{ url_for('register') }}" class="btn cs-btn-primary mt-2">Start Your Free Check</a>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0 text-center">
+          <i class="fa-solid fa-notes-medical" style="font-size:9rem; color:var(--cs-teal-light);"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="container">
+    <div class="alert" style="background:var(--cs-teal-light); border:1px solid #b7e0d8; color:var(--cs-navy);">
+      <i class="fa-solid fa-circle-info me-2"></i>
+      <strong>Medical Disclaimer:</strong> CardioSense provides an ML-based risk estimate for
+      awareness purposes only. It is not a certified diagnostic device and does not replace
+      consultation with a licensed healthcare provider.
+    </div>
+  </div>
+</section>
+
+{% endblock %}

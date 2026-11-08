@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <p class="cs-eyebrow">About the project</p>
+    <h2 class="mb-3">Built for early awareness, backed by data</h2>
+    <p class="text-muted-light" style="max-width:720px;">
+      CardioSense is a final-year academic project that trains and compares five supervised
+      Machine Learning algorithms on the UCI Heart Disease dataset schema (13 clinical features),
+      then serves the best-performing model through a Flask REST API to a Bootstrap web interface.
+    </p>
+
+    <div class="row g-3 mt-2 mb-5">
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">{{ metrics.results|length }}</div><div class="lbl">Models Evaluated</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">13</div><div class="lbl">Clinical Features</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">{{ (metrics.results[best_model].accuracy * 100) | round(1) }}%</div><div class="lbl">Best Accuracy</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">{{ best_model }}</div><div class="lbl">Selected Model</div></div></div>
+    </div>
+
+    <h4 class="mb-3">Random Forest Evaluation (held-out 20% test set)</h4>
+    <div class="table-responsive cs-card p-0">
+      <table class="table mb-0 align-middle">
+        <thead>
+          <tr>
+            <th class="ps-4">Algorithm</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th class="pe-4"></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for name, m in metrics.results.items() %}
+          <tr {% if name == best_model %}style="background:var(--cs-teal-light);"{% endif %}>
+            <td class="ps-4 fw-semibold">{{ name }}</td>
+            <td>{{ (m.accuracy*100)|round(1) }}%</td>
+            <td>{{ (m.precision*100)|round(1) }}%</td>
+            <td>{{ (m.recall*100)|round(1) }}%</td>
+            <td>{{ (m.f1_score*100)|round(1) }}%</td>
+            <td class="pe-4">{% if name == best_model %}<span class="badge badge-risk-low">Best Model</span>{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-6">
+        <div class="cs-card">
+          <h5>Dataset</h5>
+          <p class="text-muted-light mb-1">Based on the UCI / Cleveland Heart Disease dataset structure (Janosi, Steinbrunn, Pfisterer &amp; Detrano, 1988), the industry-standard benchmark for heart-disease ML research.</p>
+          <p class="text-muted-light mb-0">Features: age, sex, chest pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise-induced angina, ST depression (oldpeak), slope, number of major vessels, and thalassemia.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="cs-card">
+          <h5>Disclaimer</h5>
+          <p class="text-muted-light mb-0">This tool is intended purely for academic demonstration
+            and personal awareness. It must never be used as a substitute for professional
+            diagnosis, screening, or treatment provided by a licensed physician.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

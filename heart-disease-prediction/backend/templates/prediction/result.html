@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <p class="cs-eyebrow">Saved Prediction</p>
+    <div class="cs-result-panel {% if prediction['prediction'] == 1 %}risk-high{% else %}risk-low{% endif %}">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="cs-eyebrow">Model: {{ prediction['model_used'] }}</div>
+          <h2 class="cs-result-label">
+            {% if prediction['prediction'] == 1 %}High Risk{% else %}Low Risk{% endif %}
+          </h2>
+        </div>
+        <i class="fa-solid {% if prediction['prediction'] == 1 %}fa-triangle-exclamation{% else %}fa-circle-check{% endif %} fs-2"></i>
+      </div>
+      <div class="mt-3">
+        <div class="d-flex justify-content-between small mb-1">
+          <span>Model Confidence</span>
+          <span class="fw-semibold">{{ prediction['confidence'] }}%</span>
+        </div>
+        <div class="cs-confidence-bar">
+          <div class="cs-confidence-fill" style="width: {{ prediction['confidence'] }}%"></div>
+        </div>
+      </div>
+      <p class="mt-3 mb-0">Prediction completed on {{ prediction['created_at'] }}.</p>
+      <div class="mt-4 d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('download_report', pred_id=prediction['id']) }}" class="btn btn-outline-secondary">
+          <i class="fa-solid fa-file-pdf me-1"></i> Download PDF Report
+        </a>
+        {% if current_user.get('is_admin') %}
+          <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">Back to History</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

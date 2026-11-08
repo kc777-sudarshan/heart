@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cs-section pt-5">
+  <div class="container">
+    <p class="cs-eyebrow">Overview</p>
+    <h2 class="mb-4">Your Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">{{ total }}</div><div class="lbl">Total Checks</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num" style="color:var(--cs-coral);">{{ high_risk }}</div><div class="lbl">High Risk Results</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num" style="color:var(--cs-green);">{{ low_risk }}</div><div class="lbl">Low Risk Results</div></div></div>
+      <div class="col-6 col-md-3"><div class="cs-stat"><div class="num">{{ avg_conf }}%</div><div class="lbl">Avg. Confidence</div></div></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="cs-card">
+          <h6 class="mb-3">Risk Distribution</h6>
+          <canvas id="riskPie" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="cs-card">
+          <h6 class="mb-3">Confidence Over Time</h6>
+          <canvas id="confLine" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-12">
+        <div class="cs-card">
+          <h6 class="mb-3">Random Forest Performance (Accuracy / Precision / Recall / F1)</h6>
+          <canvas id="modelBar" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const predictions = {{ predictions|map(attribute='prediction')|list|tojson }};
+const confidences = {{ predictions|map(attribute='confidence')|list|tojson }};
+const dates = {{ predictions|map(attribute='created_at')|list|tojson }};
+
+new Chart(document.getElementById('riskPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Low Risk', 'High Risk'],
+    datasets: [{
+      data: [{{ low_risk }}, {{ high_risk }}],
+      backgroundColor: ['#1FA97F', '#E8544E']
+    }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+new Chart(document.getElementById('confLine'), {
+  type: 'line',
+  data: {
+    labels: dates.slice().reverse(),
+    datasets: [{
+      label: 'Confidence %',
+      data: confidences.slice().reverse(),
+      borderColor: '#12897A',
+      backgroundColor: 'rgba(18,137,122,0.1)',
+      tension: 0.3,
+      fill: true
+    }]
+  },
+  options: { scales: { y: { min: 0, max: 100 } } }
+});
+
+const metrics = {{ metrics.results|tojson }};
+const modelNames = Object.keys(metrics);
+new Chart(document.getElementById('modelBar'), {
+  type: 'bar',
+  data: {
+    labels: modelNames,
+    datasets: [
+      { label: 'Accuracy', data: modelNames.map(m => metrics[m].accuracy), backgroundColor: '#0B2E4E' },
+      { label: 'Precision', data: modelNames.map(m => metrics[m].precision), backgroundColor: '#12897A' },
+      { label: 'Recall', data: modelNames.map(m => metrics[m].recall), backgroundColor: '#5FD9C4' },
+      { label: 'F1-score', data: modelNames.map(m => metrics[m].f1_score), backgroundColor: '#E8544E' }
+    ]
+  },
+  options: { scales: { y: { min: 0, max: 1 } } }
+});
+</script>
+{% endblock %}

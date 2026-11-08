@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Admin Panel — Predictions</h1>
+  <div class="mb-3">
+    <a href="{{ url_for('admin.new_prediction_ui') }}" class="btn btn-primary">Create New Prediction</a>
+  </div>
+  <div id="admin-stats" class="mb-3">
+    <!-- stats loaded via JS -->
+    <div class="card p-3">
+      <strong>Loading stats...</strong>
+    </div>
+  </div>
+  <div id="predictions-table">
+    <!-- Table will be loaded via JS -->
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}
